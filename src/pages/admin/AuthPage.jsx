@@ -99,7 +99,7 @@ export default function AuthPage() {
               Entrar
             </button>
             <button
-              typebutton
+              type="button"
               onClick={signup}
               className="flex-1 btn"
             >
