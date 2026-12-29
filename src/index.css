@@ -1,68 +1,172 @@
-/* Please see documentation at https://learn.microsoft.com/visualstudio/ide/standardizing-mobile-markup-to-viewport */
-/* You can add custom CSS here, or override the default styles below */
+/* -------------------------------------------------
+   1️⃣ Importação das fontes do design system
+   ------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
+/* -------------------------------------------------
+   2️⃣ Tokens de cores (design tokens) – CSS variables
+   ------------------------------------------------- */
+:root {
+  /* Superfícies e fundos */
+  --bg-page:        #FFFFFF;      /* fundo principal */
+  --bg-subtle:      #FFFBFD;      /* fundo de seções alternadas */
+  --bg-surface:     #FFFFFF;      /* cards, modais */
+  --bg-muted:       #FAFAFA;      /* áreas desabilitadas/rodapé */
+
+  /* Tipografia e contraste */
+  --text-primary:   #111111;      /* títulos, nomes, preços e textos principais */
+  --text-secondary: #52525B;      /* descrições, legendas e subtítulos */
+  --text-muted:     #A1A1AA;      /* placeholders, metadados */
+  --text-inverse:   #FFFFFF;      /* texto sobre botões escuros */
+
+  /* Detalhes e acentos (Rosa Bebê / Rosa Clarinho) */
+  --pink-50:        #FDF2F8;      /* rosa bebê ultra claro */
+  --pink-100:       #FCE7F3;      /* rosa bebê clássico */
+  --pink-200:       #FBCFE8;      /* rosa pastel delicado */
+  --pink-300:       #F9A8D4;      /* rosa claro médio */
+  --pink-400:       #F472B6;      /* rosa acento pontual */
+  --pink-500:       #E91E63;      /* rosa mais forte (para links/ações) */
+
+  /* Bordas e sombras */
+  --border-default: #F4F4F5;      /* borda neutra quase invisível */
+  --border-pink:    #FBCFE8;      /* borda rosa para cards ativos */
+  --shadow-card:    0 4px 20px -2px rgba(17, 17, 17, 0.04);
+  --shadow-pink:    0 8px 24px -4px rgba(249, 168, 212, 0.25);
+}
+
+/* -------------------------------------------------
+   3️⃣ Reset & base Tailwind (mantém o que já existe)
+   ------------------------------------------------- */
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  background-color: #fafafa;
-  color: #212529;
+  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol");
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
 a {
-  color: #0066cc;
+  color: var(--text-primary);
   text-decoration: none;
 }
-
 a:hover {
   text-decoration: underline;
 }
 
-/* App layout */
+/* -------------------------------------------------
+   4️⃣ Layout base (mantém o que já existe)
+   ------------------------------------------------- */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
 }
 
-/* Buttons */
+/* -------------------------------------------------
+   5️⃣ Botões (substitui estilos inline)
+   ------------------------------------------------- */
 .btn {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
-  background-color: #ff6b6b;
-  color: white;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: background-color 0.2s;
+  @apply inline-block px-4 py-2 rounded-xl font-medium transition-colors duration-200;
 }
-
-.btn:hover {
-  background-color: #e65c5c;
+.btn-primary {
+  @apply bg-pink-400 text-white hover:bg-pink-500 focus:outline-none focus:ring-2 focus:ring-[var(--pink-500)] hover:shadow-pink;
 }
-
 .btn-secondary {
-  background-color: #48dbfb;
+  @apply bg-pink-100 text-[#111111] border-1px border-pink-200 rounded-xl hover:bg-pink-200 hover:border-pink-300;
+}
+.btn-outline {
+  @apply bg-transparent text-[#111111] border-1px border-pink-200 hover:border-pink-300 hover:bg-pink-50;
+}
+.btn-ghost {
+  @apply bg-transparent text-[#111111] hover:bg-pink-50;
+}
+.btn:disabled {
+  @apply opacity-50 cursor-not-allowed;
 }
 
-.btn-secondary:hover {
-  background-color: #3acde7;
+/* -------------------------------------------------
+   6️⃣ Inputs & Textarea
+   ------------------------------------------------- */
+.input,
+.textarea {
+  @apply w-full px-4 py-2 rounded-xl border border-default text-[#111111] placeholder-[#A1A1AA] focus:outline-none focus:ring-4 focus:ring-[var(--pink-100)] transition-colors;
+}
+.input:focus,
+.textarea:focus {
+  @apply border-pink-300;
 }
 
-/* Form inputs */
-input, select, textarea {
-  width: 100%;
-  padding: 0.75rem;
-  margin: 0.5rem 0;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-sizing: border-box;
+/* -------------------------------------------------
+   7️⃣ Badge
+   ------------------------------------------------- */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+}
+.badge.baby-pink {
+  @apply bg-pink-100 text-[#111111] border-pink-200;
+}
+.badge.outline {
+  @apply bg-white border border-pink-200 text-[#111111];
+}
+.badge.dark {
+  @apply bg-[#111111] text-white;
 }
 
-/* Navigation links */
-nav a {
-  margin-right: 1rem;
-  font-weight: 500;
+/* -------------------------------------------------
+   8️⃣ Navbar (sticky, layout boutique)
+   ------------------------------------------------- */
+.navbar {
+  @apply sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-pink-100;
+}
+.navbar .logo {
+  @apply text-2xl font-medium text-[#111111] relative;
+}
+.navbar .logo::after {
+  @apply absolute inset-0 flex items-center justify-center pointer-events-none;
+  content-var(--pink-200);
+}
+.navbar .links {
+  @apply flex space-x-4 mt-4 md:mt-0;
+}
+.navbar .links a {
+  @apply text-sm text-[#111111] hover:text-pink-400;
+}
+.navbar .cta {
+  @apply inline-flex items-center px-4 py-2 bg-pink-400 text-white rounded-xl hover:bg-pink-500 focus:outline-none focus:ring-2 focus:ring-[var(--pink-500)] hover:shadow-pink;
+}
+
+/* -------------------------------------------------
+   9️⃣ Stepper (indicador de etapas)
+   ------------------------------------------------- */
+.stepper {
+  @apply flex justify-center space-x-4 mb-6;
+}
+.stepper-step {
+  @apply relative w-10 h-10 rounded-full flex items-center justify-center text-center;
+}
+.stepper-step.active {
+  @apply bg-pink-400 text-white;
+}
+.stepper-step.current {
+  @apply bg-[#111111] text-white border-2 border-pink-400;
+}
+.stepper-step.future {
+  @apply bg-white border border-pink-200 text-[#A1A1AA];
+}
+.stepper-step::before {
+  @apply absolute inset-0 rounded-full;
+}
+.stepper-step.active::before,
+.stepper-step.current::before {
+  @apply border-pink-400;
+}
+
+/* -------------------------------------------------
+   10️⃣ Componentes reutilizáveis (opcional)
+   ------------------------------------------------- */
+
+/* Exemplo de classe para cards */
+.card {
+  @apply bg-surface p-6 rounded-2xl shadow-card hover:shadow-pink;
 }
